@@ -14,9 +14,12 @@ on:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    continue-on-error: ${{ matrix.ruby == 'ruby-head' }}
     strategy:
+      fail-fast: false
       matrix:
-        ruby: [3.2.2, 3.3.0, 3.4.0]
+        # Minor versions select the latest patch; ruby-head is experimental.
+        ruby: ['3.2', '3.3', '3.4', '4.0', 'ruby-head']
     steps:
       - name: Check out code
         uses: actions/checkout@v4
