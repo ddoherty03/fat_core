@@ -384,8 +384,6 @@ module FatCore
       to_f.commas(places)
     end
 
-    private
-
     def fuzzy_match_regexp(matcher)
       start_anchor = matcher.start_with?(':')
       end_anchor = matcher.end_with?(':')
