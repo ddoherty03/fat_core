@@ -22,7 +22,7 @@ jobs:
         ruby: ['3.2', '3.3', '3.4', '4.0', 'ruby-head']
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install build dependencies (needed if Ruby must be compiled)
         run: |
