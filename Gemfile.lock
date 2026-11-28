@@ -47,9 +47,9 @@ GEM
     docile (1.4.1)
     drb (2.2.3)
     erb (6.0.1)
-    gem_docs (0.2.0)
+    gem_docs (0.4.0)
       rake
-      yard
+      yard (>= 0.9.28)
     i18n (1.14.8)
       concurrent-ruby (~> 1.0)
     io-console (0.8.2)
@@ -85,7 +85,7 @@ GEM
       stringio
     racc (1.8.1)
     rainbow (3.1.1)
-    rake (13.3.1)
+    rake (13.4.2)
     rdoc (7.0.3)
       erb
       psych (>= 4.0.0)
@@ -149,7 +149,7 @@ GEM
       unicode-emoji (~> 4.1)
     unicode-emoji (4.2.0)
     uri (1.1.1)
-    yard (0.9.38)
+    yard (0.9.45)
 
 PLATFORMS
   ruby
@@ -170,4 +170,4 @@ DEPENDENCIES
   simplecov
 
 BUNDLED WITH
-   2.6.7
+  4.0.17

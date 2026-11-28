@@ -463,3 +463,21 @@ the people, for the people, shall not perish from the earth."
     end
   end
 end
+
+RSpec.describe 'compiled string matchers' do
+  it 'exposes the fuzzy word-boundary pattern' do
+    expect('st:lukes'.matcher_regexp).to eq(/st.*\blukes/i)
+    expect("St. Luke's Hospital".matches_with('st:lukes')).to eq('St Lukes')
+  end
+
+  it 'preserves anchoring and normalized punctuation' do
+    expect(':Amazon.com:'.matcher_regexp).to eq(/\AAmazon.*com\z/i)
+    expect('Amazon.com'.matches_with(':Amazon.com:')).to eq('Amazon com')
+  end
+
+  it 'preserves explicit regex flags and matches original punctuation' do
+    expect('/Luke/I'.matcher_regexp).to eq(/Luke/)
+    expect('luke'.matches_with('/Luke/I')).to be_nil
+    expect("St. Luke's".matches_with('/St\\./')).to eq('St.')
+  end
+end

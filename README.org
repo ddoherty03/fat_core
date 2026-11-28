@@ -722,6 +722,15 @@ into a useable Symbol (~#as_sym~) and vice-versa (~#as_str~ also
 cleaning up errant spaces (~#clean~), and computing the Levenshtein
 distance between strings (~#distance~). And several others.
 
+*** Inspecting compiled matchers
+~pattern.matcher_regexp~ returns the exact Ruby Regexp used by
+~subject.matches_with(pattern)~. For example, ~'st:lukes'.matcher_regexp~
+returns ~/st.*\blukes/i~. Explicit slash-delimited regex flags are preserved.
+For ordinary fuzzy patterns, apply this regex to the same punctuation- and
+whitespace-normalized subject used by ~fuzzy_match~, not to the raw name.
+Use ~pattern.fuzzy_regexp~ for the regex specifically used by ~fuzzy_match~.
+These methods expose compilation for diagnostics without performing a match.
+
 *** Method ~#fuzzy_match~
 The ~#fuzzy_match~ method determines whether the subject string matches the
 given "matcher" string, which provides a simple syntax that allows a limited

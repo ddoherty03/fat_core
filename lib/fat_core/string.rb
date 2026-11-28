@@ -267,19 +267,30 @@ module FatCore
     # @return [String] the portion of the subject that matched
     # @return [nil] if the subject did not match
     def fuzzy_match(matcher)
-      if matcher.match?(%r{\A/.*/\z})
-        regexp = Regexp.new(matcher[1...-1], Regexp::IGNORECASE)
-        subject = self
+      subject = matcher.match?(%r{\A/.*/\z}) ? self : fuzzy_match_clean(self)
+      match = matcher.fuzzy_regexp.match(subject)
+      match[0] if match
+    end
+
+    # Compile self as a fuzzy matcher. Ordinary patterns match normalized
+    # subjects (see #fuzzy_match); slash-wrapped regexes match original text.
+    # @return [Regexp]
+    def fuzzy_regexp
+      if match?(%r{\A/.*/\z})
+        Regexp.new(self[1...-1], Regexp::IGNORECASE)
       else
-        subject = fuzzy_match_clean(self)
-        matcher = fuzzy_match_clean(matcher)
-        regexp = Regexp.new(fuzzy_match_regexp(matcher), Regexp::IGNORECASE)
+        Regexp.new(fuzzy_match_regexp(fuzzy_match_clean(self)), Regexp::IGNORECASE)
       end
-      matched_text =
-        if (match = regexp.match(subject))
-          match[0]
-        end
-      matched_text
+    end
+
+    # Return the exact regex used when self is passed to #matches_with.
+    # Explicit regex modifiers are preserved; fuzzy regexes operate on
+    # punctuation/whitespace-normalized subjects, not the original text.
+    # @example
+    #   'st:lukes'.matcher_regexp #=> /st.*\\blukes/i
+    # @return [Regexp]
+    def matcher_regexp
+      match?(%r{^\s*/}) ? as_regexp : fuzzy_regexp
     end
 
     # Test whether self matches the `matcher` treating `matcher` as a
@@ -295,13 +306,9 @@ module FatCore
     def matches_with(matcher)
       return if matcher.nil?
 
-      if matcher.match?(%r{^\s*/})
-        re = matcher.as_regexp
-        md = match(re)
-        md[0] if md
-      else
-        fuzzy_match(matcher)
-      end
+      subject = matcher.match?(%r{^\s*/}) ? self : fuzzy_match_clean(self)
+      match = matcher.matcher_regexp.match(subject)
+      match[0] if match
     end
 
     # Convert a string of the form '/.../Iixm' to a regular
